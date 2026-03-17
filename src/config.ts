@@ -10,16 +10,19 @@ export interface PrompterConfig {
   ignorePatterns: string[];
 }
 
+// need to use this sep for glob independent of what the host operating system is using
+const sep = "/";
+
 const DEFAULT_CONFIG: PrompterConfig = {
   targetUrl: "http://localhost:11434/v1",
   model: "gpt-oss:20b",
-  systemPromptFiles: ["agents.md", `**${path.sep}*.md`],
+  systemPromptFiles: ["agents.md", `**${sep}*.md`],
   userPromptFiles: [],
   ignorePatterns: [
-    `node_modules${path.sep}**`,
-    `.git${path.sep}**`,
-    `dist${path.sep}**`,
-    `build${path.sep}**`,
+    `**${sep}node_modules${sep}**`,
+    `**${sep}.git${sep}**`,
+    `**${sep}dist${sep}**`,
+    `**${sep}build${sep}**`,
   ],
 };
 

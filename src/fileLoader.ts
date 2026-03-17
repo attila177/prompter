@@ -12,18 +12,8 @@ export async function loadFiles(patterns: string[], ignore: string[]) {
     dot: true,
     absolute: false, // ✅ important
     followSymbolicLinks: false,
+    unique: true,
   });
-
-  /*
-  const hardFilter = ignore
-    .filter((i) => i.startsWith("**") && i.endsWith("**"))
-    .map((i) => i.replace("**", ""));
-
-  // 🔥 HARD FILTER (guaranteed safety)
-  const safeFiles = files.filter(
-    (f) => !hardFilter.some((hf) => f.includes(hf)),
-  );
-  */
 
   console.log("trying to load files:", files);
 

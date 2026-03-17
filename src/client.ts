@@ -1,5 +1,5 @@
 import axios from "axios";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const logFolder = path.join(__dirname, "..", "log");
@@ -36,5 +36,9 @@ export async function sendPrompt(
   const endDate = new Date().getTime();
   const diff = (endDate - startDate) / 1000.0;
   console.log(`Got response in ${diff} seconds for ${logFile}`);
+  appendFileSync(
+    logFile,
+    `\n\n==========\n\nResponse after ${diff} seconds:\n\n${JSON.stringify(response.data, null, 2)}`,
+  );
   return response.data;
 }
