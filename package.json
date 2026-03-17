@@ -6,14 +6,17 @@
   },
   "scripts": {
     "build": "tsc",
+    "prettier:check": "prettier -c .",
+    "prettier:fix": "prettier --write .",
     "start": "node dist/index.js"
   },
   "dependencies": {
-    "axios": "^1.6.0",
-    "fast-glob": "^3.3.2"
+    "axios": "1.13.6",
+    "fast-glob": "3.3.3"
   },
   "devDependencies": {
-    "typescript": "^5.4.0",
-    "@types/node": "^20.0.0"
+    "@types/node": "25.5.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
   }
 }
