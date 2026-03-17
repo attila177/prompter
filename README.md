@@ -1,6 +1,6 @@
 # Prompter
 
-CLI tool to send contextual prompts to a local AI server.
+CLI tool to send contextual prompts to an AI server.
 
 ## Usage
 
