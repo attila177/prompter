@@ -15,8 +15,13 @@ async function main() {
   const config = getConfig();
 
   // Load prompts
-  const systemPrompt = await loadFiles(config.systemPromptFiles);
-  const userFiles = await loadFiles(config.userPromptFiles);
+  const systemPrompt =
+    "We are working in the context of a git repository with the following files:" +
+    (await loadFiles(config.systemPromptFiles, config.ignorePatterns));
+  const userFiles = await loadFiles(
+    config.userPromptFiles,
+    config.ignorePatterns,
+  );
 
   const userPrompt = `${userFiles}\n\n${mainPrompt}`;
 
@@ -29,7 +34,7 @@ async function main() {
     );
 
     console.log("\n=== RESPONSE ===\n");
-    console.log(response.choices?.[0]?.message?.content || response);
+    console.log(response?.choices?.[0]?.message?.content || response);
   } catch (err: any) {
     console.error("Error calling AI server:");
     console.error(err?.response?.data || err.message);

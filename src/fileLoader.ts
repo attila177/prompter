@@ -2,20 +2,40 @@ import fg from "fast-glob";
 import fs from "fs";
 import path from "path";
 
-export async function loadFiles(patterns: string[]): Promise<string> {
-  const files = await fg(patterns, { dot: true });
+export async function loadFiles(patterns: string[], ignore: string[]) {
+  const cwd = process.cwd();
 
-  const contents: string[] = [];
+  const files = await fg(patterns, {
+    cwd,
+    ignore,
+    onlyFiles: true,
+    dot: true,
+    absolute: false, // ✅ important
+    followSymbolicLinks: false,
+  });
 
-  for (const file of files) {
-    try {
-      const fullPath = path.resolve(file);
-      const content = fs.readFileSync(fullPath, "utf-8");
-      contents.push(`\n\n--- FILE: ${file} ---\n${content}`);
-    } catch (err) {
-      console.warn(`Failed to read file: ${file}`);
-    }
-  }
+  /*
+  const hardFilter = ignore
+    .filter((i) => i.startsWith("**") && i.endsWith("**"))
+    .map((i) => i.replace("**", ""));
 
-  return contents.join("\n");
+  // 🔥 HARD FILTER (guaranteed safety)
+  const safeFiles = files.filter(
+    (f) => !hardFilter.some((hf) => f.includes(hf)),
+  );
+  */
+
+  console.log("trying to load files:", files);
+
+  return files
+    .map((file) => {
+      const fullPath = path.join(cwd, file);
+      try {
+        const content = fs.readFileSync(fullPath, "utf-8");
+        return `\n\n--- FILE: ${file} ---\n${content}`;
+      } catch {
+        return "";
+      }
+    })
+    .join("\n");
 }
